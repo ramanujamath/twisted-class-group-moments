@@ -74,7 +74,8 @@ These could not be checked here because the sources were not available in this s
 
 `lean/TwistedMoments/Bridge.lean` proves, from the statement `DirichletLNonvanishingRightOfHalf`
 taken as a hypothesis, that every nontrivial (quadratic) Dirichlet character satisfies `Z_δ` for
-`δ < 1/2` (respectively `< 1/10`) at any height. **It was not compiled in this session:** no Lean
-toolchain was available. The GitHub Actions workflow `lean.yml` builds it against the same Lean
-and Mathlib versions as grh-lean. It also checks the axioms and compares the definition with
-upstream. Check that workflow's status before relying on the file.
+`δ < 1/2` (respectively `< 1/10`) at any height. It was not compiled in this session, since no Lean
+toolchain was available here. The GitHub Actions workflow `lean.yml` built it on the first push,
+with Lean v4.35.0 and Mathlib `56a0058`, the pins of grh-lean: "Build completed successfully".
+Both theorems depend only on `[propext, Classical.choice, Quot.sound]`, and the copied GRH
+statement matches grh-lean's `Statements.lean` (`PASS: definitions agree`).

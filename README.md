@@ -55,5 +55,6 @@ No refereed account of that proof exists yet.
 
 * Numerical checks: all pass (see `verification/results/`).
 * LaTeX: builds without warnings.
-* Lean bridge: written to compile against Lean v4.35.0 and Mathlib `56a0058` (the pins of grh-lean).
-  It was not compiled locally. CI (`lean.yml`) builds it.
+* Lean bridge: CI builds it with Lean v4.35.0 and Mathlib `56a0058` (the pins of grh-lean). Its
+  theorems depend only on `propext`, `Classical.choice` and `Quot.sound`, and the copied GRH
+  statement matches upstream.
