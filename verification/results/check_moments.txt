@@ -1,0 +1,14 @@
+# 285 discriminants
+[PASS] M1 Theorem 1.2, r=1 max_J sqrt(d)|b^(*r)([J]) - C_r T_r(m)| / (log d)^r = 1.41
+[PASS] M1 Theorem 1.2, r=2 max_J sqrt(d)|b^(*r)([J]) - C_r T_r(m)| / (log d)^r = 2.37
+[PASS] M1 Theorem 1.2, r=3 max_J sqrt(d)|b^(*r)([J]) - C_r T_r(m)| / (log d)^r = 2.87
+[PASS] M1 Theorem 1.2, r=4 max_J sqrt(d)|b^(*r)([J]) - C_r T_r(m)| / (log d)^r = 4.62
+
+# M2 proportion of negative twisted moments, averaged per range (1/r! for comparison)
+  d-range              #D   r=1 (1/r!=1.000)  r=2 (1/r!=0.500)  r=3 (1/r!=0.167)  r=4 (1/r!=0.042)
+     1003-1299        91                0.754               0.714               0.689               0.671
+    10003-10299       91                0.822               0.780               0.739               0.719
+    50003-50199       61                0.849               0.814               0.768               0.740
+   200003-200099      29                0.868               0.828               0.799               0.768
+   800003-800040      13                0.883               0.842               0.811               0.782
+

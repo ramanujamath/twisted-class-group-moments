@@ -1,0 +1,23 @@
+name: Lean bridge
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Definition matches grh-lean's Statements.lean
+        run: bash scripts/check_upstream_statement.sh
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true
+      - name: Axioms (no sorryAx allowed)
+        working-directory: lean
+        run: |
+          lake env lean scripts/Axioms.lean | tee axioms.txt
+          if grep -q sorryAx axioms.txt; then echo "sorryAx found"; exit 1; fi
