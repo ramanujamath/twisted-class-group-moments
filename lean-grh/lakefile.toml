@@ -1,0 +1,20 @@
+name = "TwistedMomentsGRH"
+defaultTargets = ["GrhInstance"]
+
+[leanOptions]
+autoImplicit = false
+
+# The machine-checked proof of GRH for Dirichlet L-functions (readable edition),
+# at the commit independently re-verified by gmailbob/verify-RH-Lean.
+[[require]]
+name = "GRH"
+git = "https://github.com/lsernau/grh-lean"
+rev = "72fead102f663d5c7a407964a13dc0cf9d977207"
+subDir = "grh"
+
+[[require]]
+name = "TwistedMoments"
+path = "../lean"
+
+[[lean_lib]]
+name = "GrhInstance"

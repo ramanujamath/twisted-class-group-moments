@@ -1,0 +1,17 @@
+name = "TwistedMoments"
+defaultTargets = ["TwistedMoments"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Same Lean version (lean-toolchain) and Mathlib commit as lsernau/grh-lean,
+# folder grh/, at commit 72fead102f663d5c7a407964a13dc0cf9d977207, so that
+# the bridge can be checked against that proof without a version mismatch.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "TwistedMoments"

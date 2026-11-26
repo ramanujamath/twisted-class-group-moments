@@ -1,0 +1,6 @@
+[PASS] E1 local split factor of Lemma 5.1 max rel err 3.6e-16
+[PASS] E3 local convolutions behind (6.2) max rel err 2.0e-15
+[PASS] E2 Lemma 5.1 (truncated at N I <= 5000) max rel err 1.2e-06
+[PASS] E4 identity (6.2) (truncated) max rel err N=1250: 1.4e-02, N=2500: 8.3e-03, N=5000: 4.7e-03 (decays like 1/N)
+[PASS] E5 special cases (1.8) max rel err 1.1e-06 (Euler products to 2e5)
+[PASS] E6 bounds (6.1): 1/m <= T_r(m) <= explicit divisor bound 

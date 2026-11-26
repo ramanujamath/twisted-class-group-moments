@@ -1,0 +1,7 @@
+  D=     -23  target=-1.999337  |err|(x=1e5)=1.93e-04  |err|(x=1e6)=1.09e-04  |err|(x=1e7)=4.81e-05
+  D=    -163  target=+0.591111  |err|(x=1e5)=1.63e-02  |err|(x=1e6)=6.31e-03  |err|(x=1e7)=2.13e-03
+  D=   -4003  target=-1.949639  |err|(x=1e5)=7.74e-03  |err|(x=1e6)=3.35e-03  |err|(x=1e7)=4.06e-04
+  D=   -9907  target=-1.305243  |err|(x=1e5)=6.66e-03  |err|(x=1e6)=3.03e-03  |err|(x=1e7)=1.30e-03
+  D=  -15707  target=-2.717580  |err|(x=1e5)=1.52e-03  |err|(x=1e6)=2.36e-03  |err|(x=1e7)=6.27e-04
+  D= -100003  target=-0.930052  |err|(x=1e5)=4.88e-04  |err|(x=1e6)=4.75e-04  |err|(x=1e7)=7.36e-04
+[PASS] P1 prime-sum formula for mu_D (Proposition 3.2) (mean error 5.5e-03 at x=1e5 -> 8.7e-04; max final 2.1e-03)
