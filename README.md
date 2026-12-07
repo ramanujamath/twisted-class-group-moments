@@ -1,7 +1,6 @@
 # Signs and asymptotics of twisted class-group moments at one
 
 Manuscript, numerical verification and a Lean bridge file for the paper
-*Signs and asymptotics of twisted class-group moments at one*.
 
 For an imaginary quadratic field of discriminant `D = −d` with class group `G`, the paper studies
 the twisted moments
@@ -23,7 +22,7 @@ Main results:
 
 | Path | What |
 |---|---|
-| `paper/main.tex`, `paper/main.pdf` | the manuscript (anonymous version; see `\anonymoustrue`) |
+| `paper/main.tex`, `paper/main.pdf` | the manuscript (set `\anonymoustrue` for an anonymous version) |
 | `AUDIT.md` | audit of the November 26 version (older numbering; does not cover Section 5), fixes made, items to check against sources |
 | `verification/` | Python checks of every computable identity and bound; `results/` holds a full run |
 | `lean/` | Lean 4 bridge: GRH (as Mathlib statement) ⇒ the hypothesis `Z_δ` of the paper |
