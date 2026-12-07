@@ -31,26 +31,26 @@
 \DeclareMathOperator{\prim}{prim}
 
 \title{Signs and asymptotics of twisted class-group moments at one}
-\date{November 26, 2026}
+\date{December 7, 2026}
 \subjclass[2020]{Primary 11M41; Secondary 11R29, 11F11}
 \keywords{Class-group $L$-function, Kronecker limit formula, imaginary quadratic field, twisted moment}
 
 \begin{document}
 
 \begin{abstract}
-Let $K$ be an imaginary quadratic field of fundamental discriminant $D=-d$ and class group $G$.
-For a class $B\in G$ and a fixed positive integer $r$, consider the twisted moment
-$M_{r,D}(B)=h^{-1}\sum_{\psi\neq1}\psi(B)L_K(1,\psi)^r$ over the nontrivial class-group
-characters. We prove that at least $\bigl(1/r!-O_{r,\eps}(\log\log d/\log d)\bigr)h$ classes $B$
-have $M_{r,D}(B)<0$, for all discriminants with $d\le X$ outside a set of size $O_{r,\eps}(X^\eps)$,
-and for every sufficiently large discriminant under the generalized Riemann hypothesis for
-quadratic Dirichlet $L$-functions. For $r=2$ this gives negative centered correlations of
-Kronecker heights for at least half of the classes, up to the stated error. The proof concentrates
-a proportion $1/r!+o(1)$ of a positive convolution of heights on a negligible set of classes
-represented by products of short ideals. We also evaluate every fixed integer twisted moment
-with an effective error $O_{r,\eps}(d^{-1/2+\eps})$, uniformly for primitive translating ideals of
-norm at most $\sqrt d$, with an explicit correction for the omitted trivial character. Finally we
-express the mean Kronecker height through a smoothed sum over the primes that do not split in $K$.
+Let $K$ be an imaginary quadratic field of fundamental discriminant $D=-d$, with class group $G$ of
+order $h$. For $B\in G$ and a fixed positive integer $r$, consider the twisted moment
+$M_{r,D}(B)=h^{-1}\sum_{\psi\neq1}\psi(B)L_K(1,\psi)^r$ over the nontrivial class-group characters.
+We show that these moments are typically negative, with a typical size that contains a factor
+$1/r!$. Assuming the generalized Riemann hypothesis for the $L$-functions of $G$, we prove that
+$M_{r,D}(B)=-(1/r!+o(1))\,\lD^r/h$ for all but $o(h)$ classes $B$, where $\lD$ is an explicit
+constant of size $\frac12L(1,\chi_D)\log d$. In particular the proportion of classes with
+$M_{r,D}(B)<0$ is $1-O_r(\log\log d/\log d)$. For $r=2$ this says that the correlation of Kronecker
+heights at $z_A$ and $z_{AB}$ is typically half of the product of their means. Without this
+hypothesis we prove that the proportion is at least $1/r!-O_{r,\eps}(\log\log d/\log d)$ for all
+$d\le X$ outside a set of size $O_{r,\eps}(X^\eps)$. We also evaluate every fixed moment with an
+effective error $O_{r,\eps}(d^{-1/2+\eps})$, uniformly for classes of primitive ideals of norm at
+most $\sqrt d$.
 \end{abstract}
 
 \maketitle
@@ -81,32 +81,56 @@ For a positive integer $r$ and $B\in G$ define
 \end{equation}
 The moment is real, since the terms indexed by $\psi$ and $\psi^{-1}$ are complex conjugate. For
 even $r$ the power can be written $|L_K(1,\psi)|^r$. This paper is about the signs of these twisted
-averages, and about their size.
+averages, and about their size. Put
+\begin{equation}\label{eq:ellD}
+  \lD=L'(1,\chi_D)+\Bigl(\frac12\log d+\log2-\gamma\Bigr)L(1,\chi_D),\qquad \vartheta_D=\frac{\log\log d}{\log d},
+\end{equation}
+where $\gamma$ is Euler's constant. The number $\lD$ plays the role of the missing value at the
+trivial character \textup{(}see \eqref{eq:LD}\textup{)}. It is positive.
 
-\subsection{Signs}
+\subsection{Typical size and sign}
+We write GRH$(G)$ for the generalized Riemann hypothesis for $L(s,\chi_D)$ and for all functions
+$L_K(s,\psi)$ with $1\neq\psi\in\Gh$.
 
-\begin{theorem}[Signs of integer moments]\label{thm:signs}
+\begin{theorem}[Typical moments]\label{thm:typical}
+Let $r\ge1$ be a fixed integer. Let $D=-d$ be a negative fundamental discriminant for which
+\textup{GRH}$(G)$ holds, and let $0<\eta\le1$. Then
+\begin{equation}\label{eq:typical}
+  \Bigl|\frac{h}{\lD^r}\,M_{r,D}(B)+\frac1{r!}\Bigr|\le\eta
+\end{equation}
+for all but $O_r(\vartheta_D\,h/\eta)$ classes $B\in G$, if $d$ is sufficiently large in terms of $r$.
+In particular
+\[
+  \frac{N_{r,-}(D)}h=1-O_r\Bigl(\frac{\log\log d}{\log d}\Bigr).
+\]
+\end{theorem}
+
+The average of $M_{r,D}(B)$ over $B$ is $0$, because the trivial character is omitted. The theorem
+shows how this comes about. Almost all classes have a moment close to $-\lD^r/(r!\,h)$, and this is
+balanced by large positive values on a negligible set of classes, namely those represented by
+ideals of norm below roughly $\sqrt d$.
+
+The hypothesis enters through one estimate, a bound for the $2r$th moment of $L_K(s,\psi)$ on the
+critical line (Proposition~\ref{prop:moment}). Remark~\ref{rem:weaker} says what is needed. For
+$r\ge2$ no bound of sufficient strength seems to be known unconditionally. The following weaker
+result does not use the functions $L_K(s,\psi)$ on the critical line at all.
+
+\begin{theorem}[A bound for almost all fields]\label{thm:signs}
 For each fixed integer $r\ge1$ and every $\eps>0$ there is $C_{r,\eps}>0$ such that
 \begin{equation}\label{eq:exceptional}
   \#\Bigl\{4<d\le X:\ -d\text{ is fundamental},\ \frac{N_{r,-}(-d)}{h(-d)}<\frac1{r!}-C_{r,\eps}\frac{\log\log d}{\log d}\Bigr\}
   \ll_{r,\eps}X^{\eps}.
 \end{equation}
-Under the generalized Riemann hypothesis \textup{(GRH)} for quadratic Dirichlet $L$-functions there
-is a constant $C_r>0$ such that
-\[
-  \frac{N_{r,-}(D)}{h}\ge\frac1{r!}-C_r\frac{\log\log d}{\log d}
-\]
-for every sufficiently large negative fundamental discriminant $D=-d$.
+Under the generalized Riemann hypothesis for quadratic Dirichlet $L$-functions alone, there is a
+constant $C_r>0$ such that $N_{r,-}(D)/h\ge1/r!-C_r\log\log d/\log d$ for every sufficiently large
+negative fundamental discriminant $D=-d$.
 \end{theorem}
 
 The exceptional set in \eqref{eq:exceptional} counts fields, while $N_{r,-}(D)$ counts classes
-within one field. The order $r$ is fixed, and we assert neither a limiting proportion nor the
-optimality of $1/r!$. For $r=1$ the lower bound and the trivial upper bound show that the
-proportion tends to $1$ on the stated fields.
-
-Only a zero-free rectangle for $L(s,\chi_D)$ near $s=1$ is used (hypothesis $Z_\delta$ of
-Section~\ref{sec:short}), not the full strength of GRH. Remark~\ref{rem:grh} discusses a recent
-machine-checked proof of GRH for Dirichlet $L$-functions and what it would give here.
+within one field. For $r=1$ the bound shows that the proportion tends to $1$ on the stated fields.
+For $r\ge2$, Theorem~\ref{thm:typical} shows that the constant $1/r!$ is not the true proportion. Only
+a zero-free rectangle for $L(s,\chi_D)$ near $s=1$ is used here (hypothesis $Z_\delta$ of
+Section~\ref{sec:short}).
 
 \subsection{Kronecker heights}
 For each class $A$ choose a primitive ideal $I_A$ of minimal norm and put $a_A=\N I_A$. Let
@@ -127,29 +151,45 @@ The Kronecker limit formula and orthogonality of characters give (Section~\ref{s
 \begin{equation}\label{eq:M2}
   M_{2,D}(B)=\frac{\pi^2}{d}\bigl(K_D(B)-h\mu_D^2\bigr).
 \end{equation}
-Thus $N_{2,-}(D)=N_-(D)$, and Theorem~\ref{thm:signs} bounds the proportion of negative centered
-height correlations from below:
+Thus $N_{2,-}(D)=N_-(D)$. The number $K_D(B)/h$ is the average of $H(z)H(z')$ over the pairs
+$(z,z')=(z_A,z_{AB})$.
+
+\begin{corollary}\label{cor:heights}
+If \textup{GRH}$(G)$ holds and $0<\eta\le1$, then
 \[
-  \frac{N_-(D)}{h}\ge\frac12-O_\eps\Bigl(\frac{\log\log d}{\log d}\Bigr),
+  \Bigl|\frac{K_D(B)}{h\mu_D^2}-\frac12\Bigr|\le\eta
 \]
-with the same exceptional set.
+for all but $O(\vartheta_D\,h/\eta)$ classes $B$.
+\end{corollary}
+
+At first sight one might expect $K_D(B)\approx h\mu_D^2$ for typical $B$, since $z_A$ and $z_{AB}$ should
+behave independently. By the mixing conjecture of Michel and Venkatesh \cite{MiV} the pairs
+$(z_A,z_{AB})$ should indeed become equidistributed on the product of two modular curves when the minimal norm
+in the class $B$ tends to infinity. Khayutin \cite{Khayutin} proved this under a splitting condition at two
+primes and in the absence of Landau--Siegel zeros, and Blomer, Brumley and Khayutin \cite{BBK} treat
+compact quaternionic analogues under GRH. However, $H$ is unbounded and not integrable for the
+hyperbolic measure, and $\mu_D\to\infty$. So the correlation is governed by points high in the cusp, where
+independence fails. Heuristically, put $a_A=d^u$ and $a_{AB}=d^v$ with $0\le u,v\le\frac12$. The
+product $\mu_D^2$ corresponds to the uniform measure on this square. For typical $B$ the two norms must
+satisfy $a_Aa_{AB}\gg d^{1/2-o(1)}$, that is, $u+v\ge\frac12-o(1)$. This is half of the square.
 
 \subsection{The mechanism}
 By the Kronecker limit formula, the twisted moment plus its constant Fourier coefficient is an
-$r$-fold convolution of the positive weights $\pi H_A/\sqrt d$ on $G$. Products of $r$ ideals whose
-norms have product at most $\sqrt d/(\log d)^{2r+4}$ represent a negligible set of classes, yet
-they carry a proportion $1/r!+o(1)$ of the total mass of the convolution. The factor $1/r!$ is the
-leading coefficient of a sum over products of norms. Counting the coefficients that lie below
-their mean then proves Theorem~\ref{thm:signs}.
+$r$-fold convolution of the positive weights $\pi H_A/\sqrt d$ on $G$, and these weights are close to
+$\zeta(2)/a_A$. The total mass of the convolution is $\lD^r$. Products of $r$ ideals of total norm at
+most $\sqrt d/(\log d)^{2r+4}$ represent a negligible set of classes, yet they carry a
+proportion $1/r!+o(1)$ of this mass: the factor $1/r!$ is the volume of the simplex
+$x_1+\dots+x_r\le1$ in the unit cube. This observation alone gives Theorem~\ref{thm:signs}. For
+Theorem~\ref{thm:typical} we show that the remaining mass is spread evenly over
+the classes. To this end we compare the convolution with a smooth sum over products of ideals of norm
+at most $\sqrt d(\log d)^{\kappa}$. The difference has small variance over $G$, by a contour shift to
+the critical line and a bound for moments there. The bound is obtained by Soundararajan's method
+\cite{Sound}.
 
 \subsection{An effective formula for all integer moments}
 The same height representation gives a uniform asymptotic formula, by an argument independent of
-the concentration argument above. Put
-\begin{equation}\label{eq:ellD}
-  \lD=L'(1,\chi_D)+\Bigl(\frac12\log d+\log2-\gamma\Bigr)L(1,\chi_D),
-\end{equation}
-where $\gamma$ is Euler's constant. This is a regularized constant Fourier coefficient
-\textup{(}see \eqref{eq:LD}\textup{)}, not an ordinary value of the trivial $L$-function. For a
+the ones above. It is informative for classes that contain a primitive ideal of norm at most
+$d^{1/2-\theta}$ with $\theta>0$, and so it complements Theorem~\ref{thm:typical}. For a
 positive integer $r$ and $0<q<1$ define
 \[
   a_{r,k}(q)=q^k\sum_{n\ge0}\binom{n+r-1}{r-1}\binom{n+k+r-1}{r-1}q^{2n}\qquad(k\ge0).
@@ -194,17 +234,9 @@ the moment with $\lD^r/h$ added back has the effective relative asymptotic
 \[
   M_{r,D}([J])+\frac{\lD^r}{h}=C_{r,D}T_{r,D}(m)\bigl(1+O_{r,\theta}(d^{-\theta/2})\bigr)\qquad(m\le d^{1/2-\theta}).
 \]
-This concerns the corrected moment. It is not a relative asymptotic for every centered moment.
-
-\subsection{The mean height and non-split primes}
-The constant coefficient $\lD=L(1,\chi_D)\mu_D$ involves the mean height $\mu_D$. In
-Proposition~\ref{prop:primesum} we show that
-\[
-  \mu_D=\frac12\log d+\log2+1+\lim_{x\to\infty}\Bigl(\sum_{n\le x}\Lambda(n)\bigl(1-\chi_D(n)\bigr)\Bigl(\frac1n-\frac1x\Bigr)-\log x\Bigr).
-\]
-The weight $\Lambda(n)(1-\chi_D(n))$ vanishes on split primes and is $2\log p$ on inert ones. So
-$\mu_D$ exceeds $\frac12\log d$ by an amount that measures how many small primes are inert in $K$,
-and the term $O_\delta(\log\log d)$ in \eqref{eq:muD-size} below is a statement about these primes.
+This concerns the corrected moment. For a typical class, whose minimal norm is $d^{1/2-o(1)}$, the main
+term and the error term in \eqref{eq:moments} have comparable size, and the moment is described by
+Theorem~\ref{thm:typical} instead.
 
 \subsection{Relation to earlier work}
 Duke, Friedlander and Iwaniec~\cite{DFI} develop class-group moments, twisted second moments on the
@@ -215,23 +247,23 @@ $\sqrt d$, with the trivial Fourier coefficient retained explicitly; the weighte
 lemma (Lemma~\ref{lem:transfer}) supplies the comparison with the convolution of primitive ideals.
 Templier~\cite{Templier} develops the Eisenstein-series approach to class-group moments and records
 the exact mean of the Kronecker height. Mishou~\cite{Mishou} proves universality and approximation
-by truncated Euler products on compact subsets of $1/2<\operatorname{Re}s<1$. These results provide
-the background on moments and Euler products; the sign question here concerns centered Fourier
-coefficients at the endpoint $s=1$.
+by truncated Euler products on compact subsets of $1/2<\operatorname{Re}s<1$. Nordentoft~\cite{Nordentoft}
+evaluates ``wide'' moments of Rankin--Selberg $L$-functions twisted by class-group characters. The sign
+question here concerns centered Fourier coefficients at the endpoint $s=1$.
 
 For the sign theorem we use the zero-free approximation and the zero-density estimate recorded by
 Granville and Soundararajan~\cite{GS}; the corresponding almost-all bound for the logarithmic
 derivative is also established by Lamzouri~\cite{Lamzouri}. These inputs are classical. Their role
 here is to evaluate the mass carried by products of short primitive ideals, which yields the
-factorial lower bound. The proof of Theorem~\ref{thm:signs} uses the exact Fourier identity
+factorial. The proof of Theorem~\ref{thm:signs} uses the exact Fourier identity
 \eqref{eq:fourier}, not the error term of Theorem~\ref{thm:moments}.
 
 \subsection{Organization and conventions}
 Section~\ref{sec:heights} establishes the height and ideal identities. Section~\ref{sec:short}
-evaluates short-ideal sums in a zero-free rectangle and proves the prime-sum formula for $\mu_D$.
-Section~\ref{sec:signs} proves Theorem~\ref{thm:signs}. Sections~\ref{sec:transfer}
-and~\ref{sec:euler} prove Theorem~\ref{thm:moments}. Section~\ref{sec:numerics} describes numerical
-checks.
+evaluates short-ideal sums in a zero-free rectangle. Section~\ref{sec:signs} proves
+Theorem~\ref{thm:signs}, and Section~\ref{sec:typical} proves Theorem~\ref{thm:typical}.
+Sections~\ref{sec:transfer} and~\ref{sec:euler} prove Theorem~\ref{thm:moments}.
+Section~\ref{sec:numerics} contains numerical data.
 
 Throughout, $\log$ is the natural logarithm, $p$ denotes a rational prime, and sums over $n$ or
 $n_i$ run over positive integers unless stated otherwise. The symbols $O$ and $\ll$ have their usual
@@ -377,48 +409,6 @@ By \eqref{eq:muD} and \eqref{eq:L1bounds},
   \mu_D=\frac12\log d+O_\delta(\log\log d),\qquad h\gg_\delta\frac{\sqrt d}{\log\log d}.
 \end{equation}
 
-\subsection{The mean height as a sum over non-split primes}
-The size of $\mu_D-\frac12\log d$ in \eqref{eq:muD-size} has a direct arithmetic meaning.
-
-\begin{proposition}\label{prop:primesum}
-For every negative fundamental discriminant $D=-d<-4$, as $x\to\infty$,
-\[
-  \sum_{n\le x}\Lambda(n)\bigl(1-\chi_D(n)\bigr)\Bigl(\frac1n-\frac1x\Bigr)
-  =\log x+\mu_D-\frac12\log d-\log2-1+o(1).
-\]
-\end{proposition}
-
-\begin{proof}
-Put $\lambda(n)=\Lambda(n)(1-\chi_D(n))$ and $\Psi(t)=\sum_{n\le t}\lambda(n)$. Since
-$1/n-1/x=\int_n^x t^{-2}\,dt$, the sum on the left equals $\int_1^x\Psi(t)\,t^{-2}\,dt$. By the prime
-number theorem and its analogue for the fixed nonprincipal character $\chi_D$,
-$\Psi(t)=t+E(t)$ with $E(t)=O_D\bigl(t\exp(-c\sqrt{\log t})\bigr)$ for some $c>0$ (see, e.g.,
-\cite[Chapters~6 and~11]{MV}; for fixed $D$ a possible exceptional zero is harmless). Hence the left side is
-$\log x+c_D+o(1)$ with $c_D=\int_1^\infty E(t)\,t^{-2}\,dt$, an absolutely convergent integral.
-
-To evaluate $c_D$, note that for $\operatorname{Re}s>1$,
-\[
-  \sum_{n\ge1}\lambda(n)n^{-s}=-\frac{\zeta'}{\zeta}(s)+\frac{L'}{L}(s,\chi_D)
-  =s\int_1^\infty\Psi(t)\,t^{-s-1}\,dt=\frac{s}{s-1}+s\int_1^\infty E(t)\,t^{-s-1}\,dt .
-\]
-The last integral converges absolutely and uniformly for real $s\ge1$, so it tends to $c_D$ as
-$s\to1^+$. Since $-\zeta'/\zeta(s)=1/(s-1)-\gamma+O(s-1)$ and $L'/L(s,\chi_D)$ is analytic at $s=1$,
-letting $s\to1^+$ gives
-\[
-  c_D=\frac{L'}{L}(1,\chi_D)-\gamma-1 .
-\]
-By \eqref{eq:muD}, $\frac{L'}{L}(1,\chi_D)-\gamma=\mu_D-\frac12\log d-\log2$.
-\end{proof}
-
-\begin{remark}
-In particular $\mu_D-\frac12\log d$ is large exactly when the small primes are predominantly inert,
-and \eqref{eq:muD-size} says that under $Z_\delta$ the constant of the smoothed non-split prime sum
-is $O_\delta(\log\log d)$. A smoothed remainder of the same shape, for the quadratic character of a
-prime discriminant, is the basic quantity in the analytic reduction of the formal proof discussed
-in Remark~\ref{rem:grh} \textup{(}see \cite[Section~2]{Reading}\textup{)}; we use it only for the
-elementary identity above.
-\end{remark}
-
 \subsection{Sums over products of short norms}
 Put $A_D=L(1,\chi_D)/\zeta(2)$, the residue of $F_D(s)$ at $s=1$.
 
@@ -428,6 +418,8 @@ For each fixed integer $r\ge1$, under $Z_\delta$, uniformly for $d^{1/3}\le Y\le
   \sum_{n_1\cdots n_r\le Y}\ \prod_{i=1}^r\frac{r_D(n_i)}{n_i}
   =\frac{A_D^r}{r!}(\log Y)^r+O_{r,\delta}\bigl(A_D^r(\log d)^{r-1}\log\log d\bigr).
 \end{equation}
+The same holds if $r_D(n)$ is replaced by the number $\rho_D(n)=\sum_{m\mid n}\chi_D(m)$ of all ideals
+of norm $n$, and $A_D$ by $L(1,\chi_D)$.
 \end{lemma}
 
 \begin{proof}
@@ -459,16 +451,18 @@ into the remainder of \eqref{eq:shortsums}.
 
 Finally, sandwich the indicator of $[0,1]$ between fixed nonnegative smooth functions $\phi_-$ and
 $\phi_+$, both equal to $1$ near $0$. Their leading residues agree and both satisfy the displayed
-error. Positivity of the summands gives the sharp cut-off.
+error. Positivity of the summands gives the sharp cut-off. For $\rho_D$, replace $F_D(s)$ by
+$\zeta(s)L(s,\chi_D)$, whose residue at $s=1$ is $L(1,\chi_D)$; the proof is the same without the factor
+$\zeta(2+2s)^{-r}$.
 \end{proof}
 
 % ===========================================================================
-\section{Concentration and signs}\label{sec:signs}
+\section{Concentration on short products}\label{sec:signs}
 
 Fix $r\ge1$ and $\delta$, and consider discriminants satisfying $Z_\delta$. Recall that
 $b_D(A)=\pi H_A/\sqrt d>0$ and $\sum_Ab_D(A)=\lD=L(1,\chi_D)\mu_D$. Put
 \[
-  Y=\frac{\sqrt d}{(\log d)^{2r+4}},\qquad\vartheta_D=\frac{\log\log d}{\log d},
+  Y=\frac{\sqrt d}{(\log d)^{2r+4}},
 \]
 and define
 \[
@@ -564,23 +558,150 @@ $Z_\delta$, in particular for all discriminants under GRH, the bound $h\gg_\delt
 be absorbed into the error of Theorem~\ref{thm:moments} without losing effectivity.
 \end{remark}
 
-\begin{remark}[A machine-checked proof of GRH]\label{rem:grh}
-A Lean~4 formalization of a proof of the Riemann hypothesis and of GRH for all Dirichlet
-$L$-functions has recently been published \cite{GRHLean}. According to its authors it rewrites a
-Lean proof of L.~Alpöge \cite{Alpoge}; it builds on Mathlib and uses only Lean's three standard
-axioms. Its five main theorems have been re-checked independently by machine, including by three
-independently written proof checkers \cite{VerifyRH}, and an unrefereed exposition of the argument
-in ordinary mathematical language is available \cite{Reading}. At the time of writing no refereed
-account exists, and nothing in this paper depends on it.
+% ===========================================================================
+\section{Typical classes}\label{sec:typical}
 
-Our use of GRH is only through $Z_\delta$. The deduction of $Z_\delta$, for every nontrivial
-quadratic Dirichlet character, every $\delta<1/2$ and every height, from the statement that no
-Dirichlet $L$-function vanishes in $\operatorname{Re}s>1/2$ except at the pole is formalized in Lean
-in \repo. That statement is word for word the type of the theorem
-\texttt{LFunction\_ne\_zero\_of\_half\_lt\_re} of \cite{GRHLean}. If that proof is accepted, the
-exceptional set in \eqref{eq:exceptional} disappears: the bound of Theorem~\ref{thm:signs} holds for
-every sufficiently large discriminant, and by Remark~\ref{rem:effective} the subtraction of
-$\lD^r/h$ in Theorem~\ref{thm:moments} can be absorbed effectively.
+In this section $D=-d$ satisfies GRH$(G)$, and $d$ is sufficiently large in terms of $r$. In
+particular $D$ satisfies $Z_\delta$ with $\delta=1/20$, so the results of Sections~\ref{sec:short}
+and~\ref{sec:signs} apply with constants depending only on $r$.
+
+\subsection{Moments on the critical line}
+
+\begin{proposition}\label{prop:moment}
+For every fixed integer $r\ge1$ there is a constant $\kappa_r>0$ such that, uniformly for real $t$ with
+$|t|\le d^{1/100}$,
+\[
+  \frac1h\sum_{1\neq\psi\in\Gh}|L_K(\tfrac12+it,\psi)|^{2r}\ll_r(\log d)^{\kappa_r}.
+\]
+\end{proposition}
+
+\begin{proof}
+We follow Soundararajan \cite{Sound}. Let $\psi\neq1$. The function $L_K(s,\psi)$ is entire. It has
+degree $2$, conductor $d$ and gamma factor $\Gamma(s/2)\Gamma((s+1)/2)$, up to an exponential factor.
+Write $-\frac{L_K'}{L_K}(s,\psi)=\sum_n\Lambda_\psi(n)n^{-s}$. Put $C=d(1+|t|)^2$. Under GRH, the inequality
+of Chandee \cite[Theorem~2.1 and Remark~4]{Chandee}, with $\lambda=\frac12$, gives for $\log x\ge2$
+\begin{equation}\label{eq:chandee}
+  \log|L_K(\tfrac12+it,\psi)|\le\operatorname{Re}\sum_{2\le n\le x}\frac{\Lambda_\psi(n)}{n^{1/2+1/(2\log x)+it}\log n}\,\frac{\log(x/n)}{\log x}
+  +\frac34\,\frac{\log C}{\log x}+O(1).
+\end{equation}
+The left side is read as $-\infty$ if the value is zero.
+
+The sum runs over powers $\mathfrak p^m$ of prime ideals, with coefficient $\psi(\mathfrak p)^m/m$. The primes
+$\mathfrak p$ of norm $p^2$ with $m=1$, and the primes of norm $p$ with $m=2$, contribute at most
+$\sum_{p\le x}1/p+O(1)$ in absolute value. The terms with $m\ge3$, and those with $\N\mathfrak p=p^2$ and
+$m\ge2$, contribute $O(1)$. For $x\le d^2$ the sum in \eqref{eq:chandee} is therefore at most
+\[
+  |S(\psi)|+\log\log d+O(1),\qquad S(\psi)=\sum_{\substack{\N\mathfrak p=p\le x}}c_{\mathfrak p}\,\psi(\mathfrak p),\qquad
+  |c_{\mathfrak p}|\le(\N\mathfrak p)^{-1/2}.
+\]
+
+\emph{High moments of $S$.} Let $k\ge1$ be an integer with $x^{2k}<d/4$. By orthogonality,
+\[
+  \frac1h\sum_{\psi\in\Gh}|S(\psi)|^{2k}=\sum_{\mathfrak p_1,\dots,\mathfrak p_k,\ \mathfrak q_1,\dots,\mathfrak q_k}
+  \prod_{i=1}^kc_{\mathfrak p_i}\overline{c_{\mathfrak q_i}},
+\]
+where the sum is over the $2k$-tuples for which
+$\mathfrak p_1\cdots\mathfrak p_k\bar{\mathfrak q}_1\cdots\bar{\mathfrak q}_k=(\alpha)$ is principal. Here
+$\N\alpha\le x^{2k}<d/4$. Hence $\alpha$ is a rational integer, since otherwise its imaginary part would be
+at least $\sqrt d/2$ in absolute value. A product of $2k$ prime ideals of degree one that is generated by a
+rational integer can be divided into $k$ pairs, each consisting of two conjugate primes (which coincide
+if the prime is ramified). There are $(2k-1)!!\le(2k)^k$ ways to pair the $2k$ positions. In each pair one
+prime determines the other, and both have the same norm. So
+\begin{equation}\label{eq:highmoment}
+  \frac1h\sum_{\psi\in\Gh}|S(\psi)|^{2k}\le(2k\sigma)^k,\qquad\sigma=\sum_{\N\mathfrak p=p\le x}\frac1p\le3\log\log d .
+\end{equation}
+
+\emph{Large values.} Let $\mathcal K\ge14$ and let $V\ge\mathcal K\log\log d$ be an integer. Let $N(V)$ be the number
+of $\psi\neq1$ with $\log|L_K(\frac12+it,\psi)|\ge V$. Taking $\log x=2$ in \eqref{eq:chandee} shows that
+$\log|L_K(\frac12+it,\psi)|\le\frac38\log C+O(1)$. So $N(V)=0$ if $V>\frac34\log C$. Let
+$V\le\frac34\log C$ and choose $x=C^{3/(2V)}$. Then $\log x\ge2$, and the term
+$\frac34\log C/\log x$ in \eqref{eq:chandee} equals $V/2$. Hence every $\psi$ counted by $N(V)$
+satisfies $|S(\psi)|\ge V/2-\log\log d-O(1)\ge V/3$. Put $k=\lfloor V/4\rfloor$. Since $|t|\le d^{1/100}$,
+$x^{2k}\le C^{3/4}\le4d^{0.78}<d/4$. By \eqref{eq:highmoment},
+\[
+  \frac{N(V)}h\le\Bigl(\frac3V\Bigr)^{2k}(2k\sigma)^k\le\Bigl(\frac{9\sigma}{2V}\Bigr)^k\le\Bigl(\frac{14}{\mathcal K}\Bigr)^{V/4-1}.
+\]
+Fix $\mathcal K=\mathcal K_r$ so large that $(14/\mathcal K)^{1/4}\le e^{-2r-1}$. Then
+\[
+  \frac1h\sum_{\psi\neq1}|L_K(\tfrac12+it,\psi)|^{2r}\le e^{2r(\mathcal K\log\log d+1)}+\sum_{V\ge\mathcal K\log\log d}e^{2r(V+1)}\frac{N(V)}h
+  \ll_r(\log d)^{2r\mathcal K}.\qedhere
+\]
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:typical}}
+We may assume that $\eta\ge\vartheta_D$, since otherwise the assertion is trivial. Let
+$\phi:[0,\infty)\to[0,1]$ be a fixed smooth function with $\phi=1$ on $[0,1]$ and $\phi=0$ on
+$[2,\infty)$, and let $\hat\phi$ be its Mellin transform as in the proof of Lemma~\ref{lem:shortsums}. It is
+meromorphic in $\operatorname{Re}s>-1$, with a single pole at $s=0$ of residue $1$, and it decays rapidly on
+vertical lines. Let $\kappa_r$ be as in Proposition~\ref{prop:moment} and put
+\[
+  Z=\sqrt d\,(\log d)^{\kappa_r+4},\qquad
+  S_Z(B)=\sum_{\substack{I_1,\dots,I_r\\ [I_1\cdots I_r]=B}}\frac1{\N(I_1\cdots I_r)}\,\phi\Bigl(\frac{\N(I_1\cdots I_r)}Z\Bigr),\qquad
+  \Sigma_Z=\sum_BS_Z(B).
+\]
+The sum is over all $r$-tuples of integral ideals.
+
+\emph{Step 1: comparison with $b_D^{*r}$.} For $\psi\neq1$, Mellin inversion and a shift of the line of
+integration to $\operatorname{Re}s=-\frac12$ give
+\[
+  \sum_B\psi(B)S_Z(B)=\frac1{2\pi i}\int_{(1)}L_K(1+s,\psi)^r\hat\phi(s)Z^s\,ds=L_K(1,\psi)^r+E(\psi),
+\]
+where $L_K(1,\psi)^r$ is the residue at $s=0$, and
+\[
+  |E(\psi)|\le Z^{-1/2}\int_{-\infty}^\infty|L_K(\tfrac12+it,\psi)|^r\,|\hat\phi(-\tfrac12+it)|\,dt .
+\]
+By the Cauchy--Schwarz inequality, $|E(\psi)|^2\ll_\phi Z^{-1}\int|L_K(\frac12+it,\psi)|^{2r}|\hat\phi(-\frac12+it)|\,dt$.
+We average over $\psi\ne1$. For $|t|\le d^{1/100}$ we use Proposition~\ref{prop:moment}. For larger $|t|$ the
+convexity bound $L_K(\frac12+it,\psi)\ll d(1+|t|)$ and the rapid decay of $\hat\phi$ suffice. Hence
+\begin{equation}\label{eq:Emean}
+  \frac1h\sum_{\psi\neq1}|E(\psi)|^2\ll_rZ^{-1}(\log d)^{\kappa_r}=d^{-1/2}(\log d)^{-4}.
+\end{equation}
+By \eqref{eq:fourier} and Fourier inversion for $S_Z$,
+\begin{equation}\label{eq:compare}
+  b_D^{*r}(B)=S_Z(B)+\frac{\lD^r-\Sigma_Z}h-v(B),\qquad v(B)=\frac1h\sum_{\psi\neq1}\bar\psi(B)E(\psi).
+\end{equation}
+By Parseval's identity $\sum_B|v(B)|^2$ is the left side of \eqref{eq:Emean}. Since $h\ll\sqrt d\log d$ and
+$\lD\ge1$ for large $d$, the number of $B$ with $|v(B)|>\frac\eta3\lD^r/h$ is
+\begin{equation}\label{eq:vbad}
+  \ll\frac{h^2}{\eta^2\lD^{2r}}\sum_B|v(B)|^2\ll_r\frac{h}{\eta^2(\log d)^3}\le\frac{\vartheta_D\,h}\eta ,
+\end{equation}
+because $\eta\ge\vartheta_D\ge1/\log d$.
+
+\emph{Step 2: the mass of $S_Z$.} Let $Y=\sqrt d/(\log d)^{2r+4}$ be as in Section~\ref{sec:signs}. By
+Lemma~\ref{lem:shortsums} for $\rho_D$, with the sharp cut-offs $Y$, $Z$ and $2Z$, the total weight
+$\sum\N(I_1\cdots I_r)^{-1}$ of the tuples with $\N(I_1\cdots I_r)\le Q$ is
+\[
+  \frac{L(1,\chi_D)^r}{r!}(\log Q)^r+O_r\bigl(L(1,\chi_D)^r(\log d)^{r-1}\log\log d\bigr)
+  =\Bigl(\frac1{r!}+O_r(\vartheta_D)\Bigr)\lD^r
+\]
+for each $Q\in\{Y,Z,2Z\}$. Here we used $\lD=L(1,\chi_D)\mu_D$, \eqref{eq:muD-size} and
+$\log Q=\frac12\log d+O_r(\log\log d)$. Consequently
+\begin{equation}\label{eq:SigmaZ}
+  \Sigma_Z=\Bigl(\frac1{r!}+O_r(\vartheta_D)\Bigr)\lD^r,
+\end{equation}
+and the tuples with $Y<\N(I_1\cdots I_r)\le2Z$ have total weight $O_r(\vartheta_D\lD^r)$.
+
+\emph{Step 3: typical classes.} Let $\mathcal R'$ be the set of classes of products $I_1\cdots I_r$ of norm at
+most $Y$. As in \eqref{eq:countR} and \eqref{eq:Rsmall}, $|\mathcal R'|\ll_r\vartheta_Dh$. For $B\notin\mathcal R'$ only
+tuples with $Y<\N(I_1\cdots I_r)\le2Z$ contribute to $S_Z(B)$. By Step~2 and Markov's inequality,
+$0\le S_Z(B)\le\frac\eta3\lD^r/h$ for all $B\notin\mathcal R'$ with at most $O_r(\vartheta_Dh/\eta)$ exceptions.
+
+For all remaining $B$, \eqref{eq:compare}, \eqref{eq:SigmaZ} and $M_{r,D}(B)=b_D^{*r}(B)-\lD^r/h$ give
+\[
+  \frac h{\lD^r}M_{r,D}(B)=-\frac{\Sigma_Z}{\lD^r}+\frac h{\lD^r}\bigl(S_Z(B)-v(B)\bigr)=-\frac1{r!}+O_r(\vartheta_D)+\xi,\qquad|\xi|\le\frac{2\eta}3 .
+\]
+If $\eta$ is at least a suitable multiple of $\vartheta_D$, this is \eqref{eq:typical}, and for smaller $\eta$ the
+assertion is again trivial. The statement about $N_{r,-}(D)$ is the case $\eta=1/(2\,r!)$.
+Corollary~\ref{cor:heights} is the case $r=2$, by \eqref{eq:M2} and $\lD^2/h=\pi^2h\mu_D^2/d$. \qed
+
+\begin{remark}[What is needed]\label{rem:weaker}
+The proof uses GRH$(G)$ only through $Z_\delta$ and Proposition~\ref{prop:moment}. Suppose that $D$
+satisfies $Z_\delta$ for a fixed $\delta$, and that the mean value in Proposition~\ref{prop:moment} is
+$O((1+|t|)^{A}d^{\eps})$ for every $\eps>0$ with a fixed $A$. Then the same argument with
+$Z=d^{1/2+2\eps}$ shows that $N_{r,-}(D)/h\to1$, and that \eqref{eq:typical} holds for all but $o(h)$ classes
+for every fixed $\eta>0$. By Section~\ref{sec:signs}, $Z_\delta$ holds for almost all $D$. So for $r=2$ the
+remaining question is a Lindel\"of bound on average for the fourth moment of class-group $L$-functions
+on the critical line. It would be interesting to prove such a bound for almost all $D$.
 \end{remark}
 
 % ===========================================================================
@@ -743,44 +864,52 @@ the class number formula; the bound $a_A\le\sqrt{d/3}$ and the bounds \eqref{eq:
 character, compared with $L(1,\chi_{D_1})L(1,\chi_{D_2})$. Formula \eqref{eq:KLF} for complex
 characters, the Fourier identity \eqref{eq:fourier}, the collision assertion of
 Lemma~\ref{lem:heights}, Lemma~\ref{lem:rankin}, the identity \eqref{eq:wconv}, the special cases
-\eqref{eq:r2}, the bounds \eqref{eq:Tbounds} and Proposition~\ref{prop:primesum} were checked on
-smaller samples.
+\eqref{eq:r2} and the bounds \eqref{eq:Tbounds} were checked on smaller samples.
 
 For Theorem~\ref{thm:moments}, with $r\le4$ and discriminants up to $8\cdot10^5$, the quantity
 $\sqrt d\,|b_D^{*r}([J])-C_{r,D}T_{r,D}(m)|/(\log d)^r$, maximized over primitive $J$ of norm at most
-$\sqrt d$, stayed below $5$. The observed proportions $N_{r,-}(D)/h$ in this range lie well above
-$1/r!$ (Table~\ref{tab:props}). This is consistent with Theorem~\ref{thm:signs}, which asserts no
-optimality. The cut-off $Y$ of Section~\ref{sec:signs} is below $1$ for every $d$ in this range, so
-the concentration mechanism itself is out of numerical reach.
+$\sqrt d$, stayed below $5$.
+
+Table~\ref{tab:props} illustrates Theorem~\ref{thm:typical}. For each of the starting points shown we took
+the first twelve primes $d\equiv3\pmod4$ for which the class group of discriminant $-d$ is generated by
+the class of a prime ideal above the smallest odd split prime. All values
+$hb_D^{*r}(B)/\lD^r=1+hM_{r,D}(B)/\lD^r$ were computed with the fast Fourier transform. The theorem
+predicts that the proportion of values below $1$ tends to $1$, and that the median tends to
+$1-1/r!$. The convergence is slow, as the error term $\log\log d/\log d$ suggests, but the
+proportions increase steadily and are far above $1/r!$.
 
 \begin{table}[ht]
 \centering
-\begin{tabular}{lrcccc}
-$d$ & \#$D$ & $r=1$ & $r=2$ & $r=3$ & $r=4$\\\hline
-$1003$--$1299$ & 91 & 0.754 & 0.714 & 0.689 & 0.671\\
-$10003$--$10299$ & 91 & 0.822 & 0.780 & 0.739 & 0.719\\
-$50003$--$50199$ & 61 & 0.849 & 0.814 & 0.768 & 0.740\\
-$200003$--$200099$ & 29 & 0.868 & 0.828 & 0.799 & 0.768\\
-$800003$--$800040$ & 13 & 0.883 & 0.842 & 0.811 & 0.782\\\hline
-$1/r!$ & & 1 & 0.5 & 0.167 & 0.042
+\begin{tabular}{l@{\qquad}cccc@{\qquad}cccc}
+&\multicolumn{4}{c@{\qquad}}{proportion with $M_{r,D}(B)<0$}&\multicolumn{4}{c}{median of $hb_D^{*r}(B)/\lD^r$}\\
+$d>$ & $r=1$ & $r=2$ & $r=3$ & $r=4$ & $r=1$ & $r=2$ & $r=3$ & $r=4$\\\hline
+$10^{6}$ & 0.881 & 0.840 & 0.809 & 0.760 & 0.223 & 0.564 & 0.758 & 0.863\\
+$10^{8}$ & 0.908 & 0.868 & 0.832 & 0.797 & 0.157 & 0.510 & 0.726 & 0.847\\
+$10^{10}$ & 0.924 & 0.886 & 0.849 & 0.812 & 0.128 & 0.516 & 0.747 & 0.870\\
+$10^{12}$ & 0.935 & 0.899 & 0.862 & 0.825 & 0.107 & 0.522 & 0.770 & 0.894\\
+\hline
+limit & 1 & 1 & 1 & 1 & 0 & 0.500 & 0.833 & 0.958
 \end{tabular}
-\caption{Mean proportion $N_{r,-}(D)/h$ of classes with negative $r$th twisted moment.}
+\caption{Means over twelve prime discriminants in each row. The last row is the limit under
+\textup{GRH}$(G)$.}
 \label{tab:props}
 \end{table}
 
 % ===========================================================================
 \section*{Use of AI assistance}
 ChatGPT was used in mathematical exploration, the development and drafting of arguments,
-literature searches, diagnostic code, and revision of the manuscript. Claude (Anthropic) was used
-to restructure the exposition of this version, to derive Proposition~\ref{prop:primesum}, to write
-Remarks~\ref{rem:effective} and~\ref{rem:grh}, to audit the arguments, and to write the numerical
-verification scripts and the Lean file in the accompanying repository. The author checked
-and takes responsibility for all content.
+literature searches, diagnostic code, and revision of the manuscript. Claude (Anthropic) found and
+drafted Theorem~\ref{thm:typical} and its proof in Section~\ref{sec:typical}, restructured the exposition,
+audited the arguments, and wrote the numerical verification scripts in the accompanying repository.
+The author checked and takes responsibility for all content.
 
 \begin{thebibliography}{99}
 
-\bibitem{Alpoge} L.~Alpöge, \emph{Remark} [on a Lean proof of the generalized Riemann hypothesis
-for Dirichlet $L$-functions], \url{https://alpo.ge/remark.pdf}, accessed November 2026.
+\bibitem{BBK} V.~Blomer, F.~Brumley and I.~Khayutin, \emph{The mixing conjecture under GRH}, preprint,
+2022, \url{https://arxiv.org/abs/2212.06280}.
+
+\bibitem{Chandee} V.~Chandee, \emph{Explicit upper bounds for $L$-functions on the critical line}, Proc.
+Amer. Math. Soc. \textbf{137} (2009), no.~12, 4049--4063. \url{https://arxiv.org/abs/0906.4177}.
 
 \bibitem{DFI} W.~Duke, J.~Friedlander and H.~Iwaniec, \emph{Class group $L$-functions}, Duke Math.
 J. \textbf{79} (1995), 1--56. \url{https://doi.org/10.1215/S0012-7094-95-07901-0}.
@@ -789,9 +918,8 @@ J. \textbf{79} (1995), 1--56. \url{https://doi.org/10.1215/S0012-7094-95-07901-0
 Geom. Funct. Anal. \textbf{13} (2003), no.~5, 992--1028.
 \url{https://doi.org/10.1007/s00039-003-0438-3}.
 
-\bibitem{GRHLean} \emph{GRH for Dirichlet $L$-functions, in Lean~4}, GitHub repository
-\url{https://github.com/lsernau/grh-lean}, folder \texttt{grh}, commit \texttt{72fead1}, 2026.
-Research artifact; not refereed.
+\bibitem{Khayutin} I.~Khayutin, \emph{Joint equidistribution of CM points}, Ann. of Math. (2)
+\textbf{189} (2019), no.~1, 145--276. \url{https://doi.org/10.4007/annals.2019.189.1.4}.
 
 \bibitem{Lamzouri} Y.~Lamzouri, \emph{The distribution of Euler--Kronecker constants of quadratic
 fields}, J. Math. Anal. Appl. \textbf{432} (2015), no.~2, 632--653.
@@ -800,19 +928,18 @@ fields}, J. Math. Anal. Appl. \textbf{432} (2015), no.~2, 632--653.
 \bibitem{Mishou} H.~Mishou, \emph{The universality theorem for class group $L$-functions}, Acta
 Arith. \textbf{147} (2011), 115--128. \url{https://doi.org/10.4064/aa147-2-2}.
 
-\bibitem{MV} H.~L.~Montgomery and R.~C.~Vaughan, \emph{Multiplicative Number Theory I. Classical
-Theory}, Cambridge Studies in Advanced Mathematics \textbf{97}, Cambridge University Press, 2007.
+\bibitem{MiV} P.~Michel and A.~Venkatesh, \emph{Equidistribution, $L$-functions and ergodic theory: on
+some problems of Yu.~Linnik}, International Congress of Mathematicians, Vol.~II, Eur. Math. Soc.,
+Z\"urich, 2006, pp.~421--457.
 
-\bibitem{Reading} Claude (Anthropic), \emph{A reading of the Lean proof of the generalized Riemann
-hypothesis for Dirichlet $L$-functions}, draft of November 26, 2026, not refereed; in
-\url{https://github.com/gmailbob/verify-RH-Lean}, file \texttt{paper/GRH-reading.pdf}.
+\bibitem{Nordentoft} A.~C.~Nordentoft, \emph{Wide moments of $L$-functions I: Twists by class group
+characters of imaginary quadratic fields}, preprint, 2021, \url{https://arxiv.org/abs/2105.09130}.
+
+\bibitem{Sound} K.~Soundararajan, \emph{Moments of the Riemann zeta function}, Ann. of Math. (2)
+\textbf{170} (2009), no.~2, 981--993. \url{https://doi.org/10.4007/annals.2009.170.981}.
 
 \bibitem{Templier} N.~Templier, \emph{Heegner points and Eisenstein series}, Forum Math. \textbf{23}
 (2011), no.~6, 1135--1158. \url{https://doi.org/10.1515/form.2011.041}.
-
-\bibitem{VerifyRH} \emph{verify-RH-Lean: independent verification of the Lean proof of RH and GRH
-for Dirichlet $L$-functions}, GitHub repository \url{https://github.com/gmailbob/verify-RH-Lean},
-report dated November 26, 2026.
 
 \end{thebibliography}
 \end{document}

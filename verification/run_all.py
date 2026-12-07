@@ -13,7 +13,8 @@ import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-SCRIPTS = ["check_identities.py", "check_euler.py", "check_prime_sum.py", "check_moments.py"]
+SCRIPTS = ["check_identities.py", "check_euler.py", "check_prime_sum.py", "check_moments.py",
+           "check_typical.py"]
 
 
 def main():

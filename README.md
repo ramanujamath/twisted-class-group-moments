@@ -8,12 +8,15 @@ the twisted moments
 
     M_{r,D}(B) = h⁻¹ Σ_{ψ ≠ 1} ψ(B) L_K(1, ψ)^r,   B ∈ G.
 
-It proves two main results:
+Main results:
 
-* **Theorem 1.1:** at least `(1/r! − O(log log d / log d))·h` classes have `M_{r,D}(B) < 0`, for all
-  `d ≤ X` outside `O(X^ε)` exceptions, and for every large `d` under GRH. For `r = 2` this gives
-  negative centered correlations of Kronecker heights.
-* **Theorem 1.2:** an effective formula `M_{r,D}([J]) = C_{r,D} T_{r,D}(m) − ℓ_D^r/h + O(d^{−1/2+ε})` for
+* **Theorem 1.1 (under GRH for the class-group L-functions):** for each fixed `r`, all but `o(h)` classes
+  satisfy `M_{r,D}(B) = −(1/r! + o(1)) ℓ_D^r/h`. So `M_{r,D}(B) < 0` for a proportion
+  `1 − O(log log d / log d)` of the classes. For `r = 2`, the correlation of Kronecker heights at `z_A` and
+  `z_{AB}` is typically half of the product of their means.
+* **Theorem 1.2:** at least `(1/r! − O(log log d / log d))·h` classes have `M_{r,D}(B) < 0`, for all
+  `d ≤ X` outside `O(X^ε)` exceptions, and for every large `d` under GRH for quadratic Dirichlet L-functions.
+* **Theorem 1.4:** an effective formula `M_{r,D}([J]) = C_{r,D} T_{r,D}(m) − ℓ_D^r/h + O(d^{−1/2+ε})` for
   every fixed `r`, uniformly in primitive `J` of norm `m ≤ √d`.
 
 ## Contents
@@ -21,7 +24,7 @@ It proves two main results:
 | Path | What |
 |---|---|
 | `paper/main.tex`, `paper/main.pdf` | the manuscript (anonymous version; see `\anonymoustrue`) |
-| `AUDIT.md` | proof-by-proof audit, fixes made, items to check against sources |
+| `AUDIT.md` | audit of the November 26 version (older numbering; does not cover Section 5), fixes made, items to check against sources |
 | `verification/` | Python checks of every computable identity and bound; `results/` holds a full run |
 | `lean/` | Lean 4 bridge: GRH (as Mathlib statement) ⇒ the hypothesis `Z_δ` of the paper |
 | `lean-grh/` | optional: the bridge instantiated with the Lean proof in lsernau/grh-lean (not built in CI) |
@@ -46,10 +49,8 @@ formula, Lerch). None of these checks reuses the paper's arguments.
     lake env lean scripts/Axioms.lean
 
 `TwistedMoments.zeroFreeRect_all` takes the GRH statement as an explicit hypothesis. It does not
-assume or prove GRH. The paper states Theorem 1.1 conditionally. Remark 4.3 discusses the
-machine-checked proof of GRH in [lsernau/grh-lean](https://github.com/lsernau/grh-lean),
-independently re-checked in [gmailbob/verify-RH-Lean](https://github.com/gmailbob/verify-RH-Lean).
-No refereed account of that proof exists yet.
+assume or prove GRH. The current version of the paper does not use or mention the Lean files.
+They concern only the hypothesis `Z_δ` used in Theorem 1.2.
 
 ## Status
 

@@ -1,5 +1,8 @@
 # Audit of the manuscript
 
+> This audit covers the version of November 26, 2026. Theorem and equation numbers refer to that
+> version. It does not cover Theorem 1.1 and Section 5 of the December 7 version, which are new.
+
 This audit covers the draft dated October 20, 2026 (`signs_twisted_moments_anonymous.pdf`) and
 the rewrite in `paper/main.tex` (November 26, 2026). It has two parts. First, a line-by-line
 reading of every proof. Second, numerical checks of every identity and bound that can be computed
